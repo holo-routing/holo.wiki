@@ -1,5 +1,3 @@
-## gNMI Management Interface
-
 The gNMI protocol is a rapidly growing industry standard for network management. Holo daemon includes a gNMI module that can be used to programmatically configure and monitor the daemon. The module is enabled by default and listens on TCP port 10161.
 
 The gNMI interface is defined in the *gnmi.proto* and *gnmi_ext.proto* files, available at https://github.com/rwestphal/holo/blob/devel/proto/. The complete gNMI specification can be found at https://github.com/openconfig/reference/blob/master/rpc/gnmi/gnmi-specification.md.
