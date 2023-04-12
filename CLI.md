@@ -1,5 +1,3 @@
-## CLI
-
 *holo-cli* is an interactive command-line interface that allows users to configure and monitor the Holo daemon. At startup, *holo-cli* connects to *holod* through gRPC and retrieves the list of implemented YANG modules.
 These modules are then parsed to dynamically generate configuration commands. *holo-cli* features bash-like editing functionality, syntax highlighting, autocompletion, file-backed history, among other goodies.
 
