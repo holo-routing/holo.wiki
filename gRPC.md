@@ -4,6 +4,8 @@ The interface's definition is specified in the *holo.proto* file, available at h
 
 Compared to the gNMI interface, the gRPC interface is simpler and supports the following additional features:
 * Confirmed commits: Commits are rolled back if they are not confirmed within a specified time frame.
+* Configuration validation: Allows validation of configurations without committing them.
+* Configuration rollbacks: Provides support for reverting to previous configurations stored in non-volatile memory.
 * Network-wide transactions: The ability to update the entire network in a pseudo-atomic fashion. This means that either all devices are updated, or none of them are.
 * Use of [YANG Patch](https://www.rfc-editor.org/rfc/rfc8072.html) to update the running configuration.
 * Support for the XML and [LYB](https://netopeer.liberouter.org/doc/libyang/master/html/howto_data_l_y_b.html) data encodings.
@@ -168,7 +170,7 @@ pp response
 ### Limitations
 
 As of now, the gRPC module has the following limitations:
-* No TLS support
+* No support for streaming telemetry
 * No support for YANG notifications
 
 ### Configuration
@@ -179,6 +181,14 @@ The gRPC module has the following configuration options:
   [plugins.grpc]
     # Enable or disable the plugin
     enabled = true
-    # gRPC server listening address 
-    address = "[::1]:50051
+    # gRPC server listening address
+    address = "[::1]:50051"
+    # Optional gRPC TLS configuration
+    [plugins.grpc.tls]
+      # Enable or disable TLS authentication
+      enabled = false
+      # TLS certificate
+      certificate = "/etc/ssl/private/holo.pem"
+      # TLS key
+      key = "/etc/ssl/certs/holo.key"
 ```
