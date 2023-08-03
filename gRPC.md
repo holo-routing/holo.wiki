@@ -97,7 +97,41 @@ $ ruby -I. ./get.rb | head -n 20
 
 #### Validate
 
-TODO
+The `Validate RPC` performs validation on configuration data without committing it, including both YANG and internal validation checks.
+
+Ruby example:
+```ruby
+require 'holo_services_pb'
+
+# Connect to holod
+stub = Holo::Northbound::Stub.new('localhost:50051', :this_channel_is_insecure)
+
+# Invoke RPC
+request = Holo::ValidateRequest.new
+request.config = Holo::DataTree.new
+request.config.encoding = :JSON
+request.config.data = '
+{
+  "ietf-routing:routing": {
+    "control-plane-protocols": {
+      "control-plane-protocol": [
+        {
+          "type": "ietf-ospf:ospfv2",
+          "name": "main",
+          "ietf-ospf:ospf": {
+            "explicit-router-id": "1.1.1.3"
+          }
+        }
+      ]
+    }
+  }
+}
+'
+response = stub.validate(request)
+
+# Print the response
+pp response
+```
 
 #### Commit
 
@@ -176,11 +210,49 @@ pp response
 
 #### ListTransactions
 
-TODO
+The `ListTransactions` RPC provides a list of all recorded transactions within the rollback log. This log is stored in non-volatile memory, ensuring the preservation of transaction records even in the event of power loss or system restarts.
+
+Ruby example:
+```ruby
+require 'holo_services_pb'
+
+# Create the connection with holod:
+stub = Holo::Northbound::Stub.new('localhost:50051', :this_channel_is_insecure)
+
+# Create a new state request to get interface state:
+request = Holo::ListTransactionsRequest.new
+
+# Invoke RPC.
+response = stub.list_transactions(request)
+
+# Print the response.
+response.each do |t|
+  pp t
+end
+```
 
 #### GetTransaction
 
-TODO
+The `GetTransaction` RPC allows querying data from the rollback log for a given configuration transaction ID.
+
+Ruby example:
+```ruby
+require 'holo_services_pb'
+  
+# Create the connection with holod:
+stub = Holo::Northbound::Stub.new('localhost:50051', :this_channel_is_insecure)
+
+# Create a new state request to get interface state:
+request = Holo::GetTransactionRequest.new
+request.transaction_id = 1
+request.encoding = :XML
+
+# Invoke RPC.
+response = stub.get_transaction(request)
+
+# Print the response.
+pp response
+```
 
 ### Limitations
 
