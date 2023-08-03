@@ -11,7 +11,7 @@ Below is a demonstration of *holo-cli* in action:
 
 ```
 $ holo-cli --help
-Holo command-line interface 
+Holo command-line interface 0.2.0
 
 USAGE:
     holo-cli [FLAGS] [OPTIONS]
@@ -19,6 +19,7 @@ USAGE:
 FLAGS:
     -h, --help         Prints help information
         --no-colors    Disable ansi coloring
+        --no-pager     Disable the pager
     -V, --version      Prints version information
 
 OPTIONS:
