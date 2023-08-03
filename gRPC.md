@@ -8,6 +8,7 @@ Compared to the gNMI interface, the gRPC interface is simpler and supports the f
 * Configuration rollbacks: Provides support for reverting to previous configurations stored in non-volatile memory.
 * Network-wide transactions: The ability to update the entire network in a pseudo-atomic fashion. This means that either all devices are updated, or none of them are.
 * Use of [YANG Patch](https://www.rfc-editor.org/rfc/rfc8072.html) to update the running configuration.
+* YANG RPC/Action support: Enables the invocation of YANG-modeled RPCs, such as clearing protocol statistics or resetting neighborships. (Note: In the OpenConfig space, the gNOI interface is used for that purpose)
 * Support for the XML and [LYB](https://netopeer.liberouter.org/doc/libyang/master/html/howto_data_l_y_b.html) data encodings.
 
 While the gRPC interface provides these benefits, the gNMI interface is an industry standard and may be the preferred choice for those working with a heterogeneous network where a single management interface for all devices is desired.
@@ -94,12 +95,18 @@ $ ruby -I. ./get.rb | head -n 20
                 "number-of-sessions-admin-down": 0
 ```
 
+#### Validate
+
+TODO
+
 #### Commit
 
 
 The `Commit` RPC creates a new configuration transaction using a two-phase commit protocol, with three available commit operations: merge, replace, and change (YANG Patch). The provided data tree can be specified using any of the supported data encodings.
 
 For confirmed commits, the confirmed_timeout parameter must be specified with a non-zero value, representing the commit timeout in minutes. Within the given timeout, a new `Commit` RPC is expected to confirm the previous commit.
+
+Additionally, the `comment` parameter can be used to describe the configuration changes being pushed to the device, making the rollback log more informative.
 
 Ruby example:
 ```ruby
@@ -166,6 +173,14 @@ pp response
 ```
 
 > Please note that the Ruby examples presented use manually written JSON for the sake of simplicity. Ideally, the management script should use YANG language bindings to achieve type safety and other benefits.
+
+#### ListTransactions
+
+TODO
+
+#### GetTransaction
+
+TODO
 
 ### Limitations
 
