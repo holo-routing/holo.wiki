@@ -3,7 +3,7 @@ These modules are then parsed to dynamically generate configuration commands. *h
 
 Below is a demonstration of *holo-cli* in action:
 
-[![asciicast](https://asciinema.org/a/5vds4TTrC732cBChZrweuB6u1.svg)](https://asciinema.org/a/5vds4TTrC732cBChZrweuB6u1)
+[![asciicast](https://asciinema.org/a/qYxmDu1QjGPBAt5gNyNKvXhHk.svg)](https://asciinema.org/a/qYxmDu1QjGPBAt5gNyNKvXhHk)
 
 #### Command-line Parameters
 
@@ -74,7 +74,7 @@ These commands are available in the EXEC mode:
 ##### Configuration Commands
 
 These commands are available in the configuration mode:
-* **commit**:  Commits the pending configuration changes to the running configuration.
+* **commit [comment COMMENT]**:  Commits the pending configuration changes to the running configuration.
 * **discard**: Discards the pending configuration changes.
 * **hostname HOSTNAME**: Sets the CLI prompt.
 * **show <candidate|running> [format <json|xml>] [with-defaults]**: Shows the candidate or the running configuration.
