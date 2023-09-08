@@ -1,5 +1,3 @@
-# Writing Protocol Features
-
 Routing protocol stacks are in a constant state of evolution and development. New IETF drafts and RFCs come out on a regular basis specifying protocol extensions and enhancements, and several important features are still lacking implementation, as it can be seen in the [Project Wishlist](https://github.com/users/rwestphal/projects/3). As such, it's expected that the Holo codebase will be regularly updated to support an expanding range of features.
 
 While the nature of protocol features may vary, this document serves as a practical guide for implementing any new feature. It's worth noting that not all the listed steps will apply to every new feature. Moreover, the order of these steps don't need to be be rigidly followed. Depending on the specific feature and its complexity, it might be easier to do a little bit of everything simultaneously. Nonetheless, the suggested step order offers a useful roadmap for the development process.
