@@ -1,3 +1,5 @@
+# Writing Protocol Features
+
 Routing protocol stacks are in a constant state of evolution and development. New IETF drafts and RFCs come out on a regular basis specifying protocol extensions and enhancements, and several important features are still lacking implementation, as it can be seen in the [Project Wishlist](https://github.com/users/rwestphal/projects/3). As such, it's expected that the Holo codebase will be regularly updated to support an expanding range of features.
 
 While the nature of protocol features may vary, this document serves as a practical guide for implementing any new feature. It's worth noting that not all the listed steps will apply to every new feature. Moreover, the order of these steps don't need to be be rigidly followed. Depending on the specific feature and its complexity, it might be easier to do a little bit of everything simultaneously. Nonetheless, the suggested step order offers a useful roadmap for the development process.
@@ -32,9 +34,14 @@ pub static YANG_FEATURES: Lazy<HashMap<&'static str, Vec<&'static str>>> =
 
 It's also possible that the feature is supported by an extension module not yet imported into the Holo codebase. In this case, import the module to the *holo-yang/modules/ietf* directory, and update the `YANG_EMBEDDED_MODULES` and `YANG_IMPLEMENTED_MODULES` global variables accordingly. Also, the `yang_modules()` function from *protocol-crate/src/northbound/mod.rs* needs to be updated to include the new module.
 
+For discovering IETF YANG modules, visit the following GitHub repository: https://github.com/YangModels/yang. You'll find RFC modules in the *standard/ietf/RFC* directory and draft modules in the *experimental/ietf-extracted-YANG-modules* directory. Additionally, the [yangcatalog](https://www.yangcatalog.org/) website offers a user-friendly interface to locate the modules you need.
+
 If the IETF YANG modules lack support for the feature, or offer only minimal support, you may need to augment these modules with new nodes. Augmentation modules are located under *holo-yang/modules/augmentations*. Similar to importing IETF modules, adding new augmentation modules requires updating the `YANG_EMBEDDED_MODULES` and `YANG_IMPLEMENTED_MODULES` global variables.
 
-In some cases, you may not want to implement all YANG nodes associated with the new feature. In such instances, update the deviations module of the corresponding IETF module and include "not-supported" deviations as needed. The deviation modules may also require updates to remove existing "not-supported" deviations related to the new feature. As an example, several NSSA "not-supported" deviations will need to be removed from *ietf-ospf-holo-deviations.yang* once the NSSA feature is implemented (this is because NSSA is an integral part of the OSPF module instead of being modeled as a feature).
+In some cases, you may not want to implement all YANG nodes associated with the new feature. In such instances, update the deviations module of the corresponding IETF module and include "not-supported" deviations as needed. You can facilitate this process by using the `yang_deviations` tool.
+
+Additionally, you may need to remove existing "not-supported" deviations that are no longer desirable. As an example, once OSPF NSSA is implemented, several NSSA "not-supported" deviations will need to be removed from *ietf-ospf-holo-deviations.yang*. This is because NSSA is an integral part of the OSPF module instead of being modeled as a feature, so "not-supported" deviations were the only way to remove them from the OSPF main module.
+
 
 ### Step 2: Generate skeleton northbound callbacks
 
@@ -48,14 +55,14 @@ $ cargo run --bin yang_callbacks -- --type state --module ietf-ospf > ietf-ospf.
 $ cargo run --bin yang_callbacks -- --type rpc --module ietf-ospf > ietf-ospf.rpc.rs
 ```
 
-In this example, the generated files will contain skeleton callbacks for all YANG nodes of the *ietf-ospf* YANG module. Following this, the callbacks relevant to the new YANG nodes should be manually selected and integrated into the appropriate files located within the *src/northbound* directory.
+In this example, the generated files will contain skeleton callbacks for all YANG nodes of the *ietf-ospf* YANG module. Following this, the callbacks relevant to the new YANG nodes should be manually selected and integrated into the appropriate files located within the *protocol-crate/src/northbound* directory.
 
 
-### Step 3: Extend the protocol "packet" module
+### Step 3: Extend the "packet" module
 
 Many features require updates to the "packet" module to accommodate new types of protocol messages or modifications to existing message formats, such as the introduction of new flags or TLVs. In such scenarios, it's necessary to update the protocol "packet" module accordingly. This may involve introducing new data structures or extending existing ones by adding extra fields. In either case, it is essential to write code for encoding and decoding the new information based on the newly introduced or revised data structures.
 
-To ensure everything works as intended, it's essential to create new packet unit tests within the *protocol-crate/tests/packet* subdirectory. These tests help confirm that the updated data structures can be accurately encoded into a byte sequence (in network byte order) and decoded back without any loss of information.
+To ensure everything works as intended, it's essential to create new packet unit tests within the *protocol-crate/tests/packet* subdirectory. These tests will ensure that the updated data structures can be encoded/decoded to/from a byte sequence in network byte order as expected.
 
 
 ### Step 4: Update data structures
@@ -74,7 +81,7 @@ Depending on the YANG module updates, the following actions may be required:
 Please refer to the [Northbound Framework](https://github.com/rwestphal/holo/wiki/Northbound-Framework) page for details on how to get that done.
 
 
-### Step 6: Add new event messages
+### Step 6: Add event messages
 
 Occasionally, when implementing a new feature, you may need to introduce additional protocol events, such as timers. In such situations, the following steps are necessary:
 * Navigate to the *protocol-crate/src/tasks.rs* file and add a new message type to the `ProtocolMsg` enum.
