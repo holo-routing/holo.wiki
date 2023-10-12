@@ -12,6 +12,9 @@ The Holo project is organized into multiple crates to promote modularity and mai
 * *holo-keychain*:
   * Manages key chains used for protocol authentication.
   * Implements the *ietf-key-chain* YANG module.
+* *holo-policy*:
+  * Manages policies used by routing protocols.
+  * Implements the *ietf-routing-policy* YANG module.
 
 ### Protocol crates:
 * *holo-bfd*: Implements the Bidirectional Forwarding Detection (BFD) protocol.
