@@ -25,7 +25,6 @@ The Holo project is organized into multiple crates to promote modularity and mai
 ### Supportive crates:
 * *holo-northbound*: Contains the northbound framework and associated traits that each protocol needs to implement.
 * *holo-protocol*: Contains utility code shared among all protocol implementations.
-* *holo-southbound*: Contains the southbound framework and associated traits that each protocol needs to implement.
 * *holo-utils*: Contains utility code shared among all other crates.
 * *holo-yang*: Contains all implemented YANG modules, along with essential YANG-related utility code.
 
