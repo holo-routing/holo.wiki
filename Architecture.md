@@ -41,8 +41,6 @@ Here is a brief description of the base components:
   * manages key chains used for protocol authentication
   * implements the *ietf-key-chain* YANG module
 
-> NOTE: The above descriptions describe the intended long-term design. Presently, Holo depends on the *zebra* daemon from FRRouting to handle any task that involves communication with the Linux kernel.
-
 Other components, such as *holo-ospf* and *holo-rip*, implement routing protocols and their corresponding YANG modules. Protocol instances use the internal bus (*ibus*) to communicate with the base components and with other protocol instances. Examples include querying interface addresses from *holo-interface* or registering a dynamic BFD peer with *holo-bfd*.
 
 All protocol implementations support multiple concurrent instances, except when that doesn't make sense (such as in the case of LDP). Support for running protocol instances within the context of a VRF (Virtual Routing and Forwarding) is not implemented yet.
