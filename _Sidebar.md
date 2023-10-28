@@ -11,7 +11,6 @@
    - [[Testing Environment Setup]]
    - [[Writing New Features]]
    - [[Northbound Framework]]
-   - [[Southbound Framework]]
    - [[Internal Bus]]
    - [[Shared Configuration Objects]]
 - [[Example Topology]]
