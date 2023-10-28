@@ -61,7 +61,6 @@ Topology tests serve two main purposes. First, they function as standalone tests
 * *output/northbound-notif.jsonl*: list of YANG-modeled notifications sent during the initial network convergence.
 * *output/northbound-state.json*: full snapshot of the YANG-modeled protocol state after the two-minute interval.
 * *output/protocol.jsonl*: list of protocol packets sent during the initial network convergence.
-* *output/southbound.jsonl*: list of southbound messages sent during the initial network convergence.
 
 It's important to note that in this mode, topology tests do not fail. Instead, the generated output files must be manually reviewed for correctness, particularly the *output/northbound-state.json* file, which contains the complete protocol state after the initial network convergence. For the topology above, for example, it would be important to ensure that all expected adjacencies were established, all expected routes were installed, etc.
 
@@ -135,7 +134,6 @@ Every file located within the directory carries two important pieces of informat
 * **input-northbound-config-change.json**: JSON file specifying one or more configuration changes in the YANG Patch format.
 * **input-northbound-config-replace.json**: JSON file specifying a full configuration replace operation.
 * **input-northbound-rpc.json**: JSON file specifying the invocation of a YANG-modeled RPC.
-* **input-southbound.jsonl**: JSON file specifying one or more southbound input events.
 * **input-ibus.jsonl**: JSON file specifying one or more Ibus input events.
 * **input-protocol.jsonl**:J SON file specifying one or more protocol input events.
 
@@ -143,7 +141,6 @@ Every file located within the directory carries two important pieces of informat
 
 * **output-northbound-notif.jsonl**: JSON file containing a list of YANG-modeled notifications sent in response to the input event.
 * **output-northbound-state.json**: JSON file containing a full snapshot of the YANG-modeled protocol state after the input event.
-* **output-southbound.jsonl**: JSON file containing a list of southbound messages sent in response to the input event.
 * **output-ibus.jsonl**: JSON file containing a list of Ibus messages sent in response to the input event.
 * **output-protocol.jsonl**: JSON file containing a list of protocol messages sent in response to the input event.
 
