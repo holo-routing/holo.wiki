@@ -18,6 +18,7 @@ The Holo project is organized into multiple crates to promote modularity and mai
 
 ### Protocol crates:
 * *holo-bfd*: Implements the Bidirectional Forwarding Detection (BFD) protocol.
+* *holo-bgp*: Implements the Border Gateway Protocol (BGP) protocol.
 * *holo-ldp*: Implements the Label Distribution Protocol (LDP).
 * *holo-ospf*: Implements the Open Shortest Path First (OSPF) protocol, including both OSPFv2 and OSPFv3 versions.
 * *holo-rip*: Implements the Routing Information Protocol (RIP), including both RIPv2 and RIPng versions.
