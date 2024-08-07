@@ -31,3 +31,7 @@ This redundancy ensures that network traffic continues to flow smoothly, even if
 Further Learning
 
 For a more in-depth understanding of how VRRP works, I recommend watching this introduction [video](https://www.youtube.com/watch?v=ZF2ZhKujQ0Y). Additionally, for detailed technical specifications, refer to [RFC 3768](https://datatracker.ietf.org/doc/html/rfc3768).
+
+Over the course of this guide, this is the protocol we will be programming into Holo. It is not too complicated of a protocol like our regular routing protocols but it is a descent enough, simple enough and commonly used protocol that we can use as an example. 
+
+Next up, let us set up our yang files and basic configurations. 
