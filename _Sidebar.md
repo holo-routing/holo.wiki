@@ -16,3 +16,4 @@
 - [[Example Topology]]
 - Holo Practical Guide
    - [[Holo Guide ‐ Introduction]]
+   - [[Holo Guide ‐ VRRP overview]]
