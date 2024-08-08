@@ -22,16 +22,15 @@ What is Gateway 3? Unlike physical routers, Gateway 3 is a virtual router that d
 The beauty of VRRP is that the PC only needs to be configured with Gateway 3 as its default gateway. The virtual router is active on one of the physical devices (say, Gateway 1) as the MASTER. This MASTER device handles all the network traffic directed towards the virtual router's IP address (e.g., 192.168.0.20).
 How Does VRRP Work?
 
-- **Initial Configuration**: The virtual router (Gateway 3) is configured on both Gateway 1 and Gateway 
+- **Initial Configuration**: The virtual router (Gateway 3) is configured on both Gateway 1 and Gateway 2.
 - **MASTER and BACKUP**: One of the physical gateways (e.g., Gateway 1) is designated as the MASTER. The other gateway (e.g., Gateway 2) acts as the BACKUP.
 - **Traffic Handling**: All network traffic directed to Gateway 3's IP address (192.168.0.20) is handled by the MASTER (Gateway 1).
 - **Failover**: If Gateway 1 (MASTER) goes down, the BACKUP (Gateway 2) automatically takes over as the MASTER. This switch happens seamlessly, with no need for manual reconfiguration.
 
 This redundancy ensures that network traffic continues to flow smoothly, even if one of the physical gateways fails. The end user won't notice any disruption in service.
-Further Learning
 
 For a more in-depth understanding of how VRRP works, I recommend watching this introduction [video](https://www.youtube.com/watch?v=ZF2ZhKujQ0Y). Additionally, for detailed technical specifications, refer to [RFC 3768](https://datatracker.ietf.org/doc/html/rfc3768).
 
-Over the course of this guide, this is the protocol we will be programming into Holo. It is not too complicated of a protocol like our regular routing protocols but it is a descent enough, simple enough and commonly used protocol that we can use as an example. 
+Over the course of this guide, this is the protocol we will be programming into Holo. It is not too complicated of a protocol like our regular routing protocols but it is a decent enough, simple enough and commonly used protocol that we can use as an example. 
 
 Next up, let us set up our yang files and basic configurations. 
