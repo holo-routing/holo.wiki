@@ -17,3 +17,4 @@
 - Holo Practical Guide
    - [[Holo Guide ‐ Introduction]]
    - [[Holo Guide ‐ VRRP overview]]
+   - [[Holo Guide ‐ Setting Yang up]]
