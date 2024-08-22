@@ -1,6 +1,6 @@
 The Holo daemon includes a gRPC module that can be used to configure and monitor the daemon programatically. The module is enabled by default and listens on the 50051 TCP port.
 
-The interface's definition is specified in the *holo.proto* file, available at https://github.com/rwestphal/holo/blob/devel/proto/holo.proto.
+The interface's definition is specified in the *holo.proto* file, available at https://github.com/rwestphal/holo/blob/master/proto/holo.proto.
 
 Compared to the gNMI interface, the gRPC interface is simpler and supports the following additional features:
 * Confirmed commits: Commits are rolled back if they are not confirmed within a specified time frame.
