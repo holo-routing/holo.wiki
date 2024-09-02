@@ -42,6 +42,9 @@ Clone the repo and jump to the v0.5.0 tag. Jump to the directory you want to be 
 ```sh
 git clone https://github.com/holo-routing/holo
 git checkout tags/v0.5.0
+# this moves you to a new branch called guide. 
+# call the branch whatever you want. 
+git switch -c guide
 ```
 
 If you run `ls`, you should see a list of the holo modules and the supporting directories / files. The module we are concerned with at the time being is the `holo-yang` module, where we want to put our IETF yang module. 
