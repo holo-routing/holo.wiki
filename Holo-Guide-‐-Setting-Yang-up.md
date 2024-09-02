@@ -39,7 +39,7 @@ We've been all talk so far...let's start getting out hands dirty.
 Clone the repo and jump to the v0.5.0 tag. Jump to the directory you want to be running the project from and run the following commands:
 
 
-```sh
+```bash
 git clone https://github.com/holo-routing/holo
 git checkout tags/v0.5.0
 # this moves you to a new branch called guide. 
