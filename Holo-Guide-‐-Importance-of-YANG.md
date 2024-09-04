@@ -33,7 +33,7 @@ However, it's worth noting that YANG can become quite complex and confusing, esp
 
 ## But, there is more...
 
-Beyond the structured approach of the holo backend, YANG also plays a crucial role in organizing commands on the [holo-cli](https://github.com/holo-routing/holo-cli).The holo-cli communicates with the backend using the gRPC protocol. Instead of manually inputting most commands, 99% of the commands available in holo-cli are generated dynamically. These commands are derived from a "capabilities" request sent to the backend, which returns a list detailing everything the backend (holod) can do. This list of capabilities is automatically generated from YANG models, which means that the holo-cli is also organized around YANG.
+Beyond the structured approach of the holo backend, YANG also plays a crucial role in organizing commands on the [holo-cli](https://github.com/holo-routing/holo-cli). The holo-cli communicates with the backend using the gRPC protocol. Instead of manually inputting most commands, 99% of the commands available in holo-cli are generated dynamically. These commands are derived from a "capabilities" request sent to the backend, which returns a list detailing everything the backend (holod) can do. This list of capabilities is automatically generated from YANG models, which means that the holo-cli is also organized around YANG.
 
 While there’s much more to explore about YANG—such as submodules, augmentations, and more—for now, it’s important to grasp how vital YANG is to the holo ecosystem, and indeed, to networking as a whole.
 
