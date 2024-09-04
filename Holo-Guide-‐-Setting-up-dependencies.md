@@ -8,8 +8,6 @@ Away from the dry jokes, we have dependencies we need to install on our machine 
 
 Run [this script](https://gist.github.com/Paul-weqe/97fadd62ca785daf319f30839f96e635) to install required dependencies. If Rust is already installed, you can omit lines 8 and 9.
 
-Once the script is done, there will be a holo directory in your home directory (`~`). This is our project's root directory. Feel free to move the directory somewhere you feel comfortable with the project being located. 
-
 ## Other OSes
 
 You'll need to install:
@@ -21,7 +19,18 @@ You'll need to install:
  - [libyang](https://github.com/CESNET/libyang): our yang2 / yang3 libraries are built on top of this, therefore it needs to be installed
  - [protoc](https://protobuf.dev/downloads): used for our gRPC connections
 
+We should also remember to install the nightly toolchain in rust:
+
+```sh
+rustup update
+rustup update nightly
+```
+
+Holo uses some nightly features at the time being, so this is necessary for it to run. 
+
 # Cloning the repository
+
+Once the various external dependencies are set up, we can now get started. 
 
 Clone the repository and switch to the `guide` branch:
 
