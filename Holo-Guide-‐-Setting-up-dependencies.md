@@ -1,10 +1,29 @@
+# External dependencies. 
 
-## Cloning the project 
+It would be great if we could start dealing with holo off the bat, but unfortunately holo doesn't exist in a vacuum (get it ? holo...vacuum). 
 
-We've been all talk so far...let's start getting out hands dirty. 
+Away from the dry jokes, we have dependencies we need to install on our machine before we get started. 
 
-Clone the repo and jump to the v0.5.0 tag. Jump to the directory you want to be running the project from and run the following commands:
+## Ubuntu / Debian
 
+Run [this script](https://gist.github.com/Paul-weqe/97fadd62ca785daf319f30839f96e635) to install required dependencies. If Rust is already installed, you can omit lines 8 and 9.
+
+Once the script is done, there will be a holo directory in your home directory (`~`). This is our project's root directory. Feel free to move the directory somewhere you feel comfortable with the project being located. 
+
+## Other OSes
+
+You'll need to install:
+
+ - [Git](https://git-scm.com/downloads)
+ - [Rust](https://www.rust-lang.org/tools/install)
+ - [Gcc / cc](https://gcc.gnu.org/gcc-14/)
+ - [Cmake](https://cmake.org/getting-started/)
+ - [libyang](https://github.com/CESNET/libyang): our yang2 / yang3 libraries are built on top of this, therefore it needs to be installed
+ - [protoc](https://protobuf.dev/downloads): used for our gRPC connections
+
+# Cloning the repository
+
+Clone the repository and switch to the `guide` branch:
 
 ```bash
 git clone https://github.com/holo-routing/holo
@@ -14,14 +33,53 @@ git checkout tags/v0.5.0
 git switch -c guide
 ```
 
-If you run `ls`, you should see a list of the holo modules and the supporting directories / files. The module we are concerned with at the time being is the `holo-yang` module, where we want to put our IETF yang module. 
+We have jumped to the project's v0.5.0, since that is what this tutorial will be based on. If you view the repository at a later date, the VRRP protocol might already have been implemented and this whole journey may not make so much sense, maybe just as a follow along. 
 
-So let's move there:
+# Project structure
+
+After cloning, you'll see the following directories and files:
+
+```
+├── Cargo.lock
+├── Cargo.toml
+├── INSTALL.md
+├── LICENSE
+├── README.md
+├── codecov.yml
+├── docker
+├── holo-bfd
+├── holo-bgp
+├── holo-daemon
+├── holo-interface
+├── holo-keychain
+├── holo-ldp
+├── holo-northbound
+├── holo-ospf
+├── holo-policy
+├── holo-protocol
+├── holo-rip
+├── holo-routing
+├── holo-tools
+├── holo-utils
+├── holo-yang
+├── proto
+├── rustfmt.toml
+└── target
+
+19 directories, 7 files
+```
+
+If you have dealt with networking protocols, some of these should already look familiar(OSPF, BGP, BFD...). Feel free to jump in there and have a look at how a `holo` module is structured. 
+
+The `holo-daemon` module contains the main function, while `holo-yang` is where we'll focus on setting up the YANG module for VRRP. 
+
+Let's move there:
 
 ```sh
 cd holo-yang/modules/
-ls
 ```
+
+# Holo YANG
 
 The structure you see should be roughly similar to what we have in https://github.com/YangModels/yang/tree/main/standard, which is where most of the standard modules can be found. This should not be any surprise as that is where we are getting most of our YANG models from. 
 
