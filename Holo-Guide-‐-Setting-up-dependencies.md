@@ -81,21 +81,28 @@ cd holo-yang/modules/
 
 # Holo YANG
 
-The structure you see should be roughly similar to what we have in https://github.com/YangModels/yang/tree/main/standard, which is where most of the standard modules can be found. This should not be any surprise as that is where we are getting most of our YANG models from. 
+The structure you see should be roughly similar to what we have in [YangModels/yang](https://github.com/YangModels/yang/tree/main/standard), where we source most of our models. We don’t add all models at once; instead, we upload them as needed. For this tutorial, we’ll add the VRRP model.
 
-We however don't dump all those models into the project at once. We upload them one at a go, when working on a specific potocol. Now that that's said, lets upload our vrrp moel in here. 
+## Download and Placement
 
-Remember, we are at `[project-root]/holo-yang/modules`
+### 1. Navigate to the Modules Directory:
 
-So, from here we run the following:
+Go to `[project-root]/holo-yang/modules`
+
+### 2. Download the VRRP YANG Model:
+
+Run the following command to download the VRRP YANG model:
+
 ```sh
 cd ietf
 wget https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC/ietf-vrrp%402018-03-13.yang
 ```
+Alternatively, you can [download the file here](https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC/ietf-vrrp%402018-03-13.yang) and move it to `[project-root]/holo-yang/modules/ietf`
 
-Orr...you could just download the yang file from [here](https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC/ietf-vrrp%402018-03-13.yang), then move it to the `[project-root]/holo-yang/modules/ietf`. 
+### 3. Verify the file:
 
-First piece of magic is done, we have our yang module here. Type `ls` to confirm it's in. Your ietf directory should have the following files now:
+Check that the file is in the correct directory by listing the contents.
+An `ls` should show you the following files:
 
 ```
 ├── iana-bfd-types@2021-10-21.yang
@@ -153,21 +160,17 @@ Can you look at all those yang models, well we have more we will still be workin
 
 Next step, make sure this file is called properly from our Rust program (now the fun begins).
 
+## Update Rust code
+
+### 1. Modify `lib.rs`
+
 Navigate to the `[project-root]/holo-yang/src/lib.rs` file. This is a Rust file with a list of the YANG module together with various helper functions you don't need to worry about yet. 
 
 Currently our main concern is to get the VRRP yang model added to the list of yang models. 
 
-Now, in the `lib.rs` file jump to the `YANG_EMBEDDED_MODULES` hashmap. Should be fairly easy to spot, the line describing it starts with:
+### 2. Add to `YANG_EMBEDDED_MODULES` 
 
-```rust
-pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
-    hashmap! {
-        ...
-    }
-});
-```
-
-Inside the "..." is the list of yang modules and their content. We are going to add the vrrp yang module to this list:
+Locate the `YANG_EMBEDDED_MODULES` definition and include the VRRP model:
 
 ```rust
 pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
@@ -179,7 +182,11 @@ pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
 });
 ```
 
-Next, we move to the `YANG_IMPLEMENTED_MODULES` list and do pretty much the same thing, only this time specifying the protocol only. This is essentially the yang modules that can be instantiated. 
+Inside the "..." is the list of yang modules and their content. We are going to add the vrrp yang module to this list:
+
+### 3. Add to `YANG_IMPLEMENTED_MODULES`
+
+Similarly, update the `YANG_IMPLEMENTED_MODULES` list:
 
 ```rust
 pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
@@ -190,3 +197,7 @@ pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
         ]
     });
 ```
+
+# Next Steps
+
+With VRRP YANG model added, next we are creating the `holo-vrrp` module and start looking into how we structure it. 
