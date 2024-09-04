@@ -17,4 +17,5 @@
 - Holo Practical Guide
    - [[Holo Guide ‐ Introduction]]
    - [[Holo Guide ‐ VRRP overview]]
-   - [[Holo Guide ‐ Importance of YANG]] 
+   - [[Holo Guide ‐ Importance of YANG]]
+   - [[Holo Guide ‐ Setting up dependencies]]
