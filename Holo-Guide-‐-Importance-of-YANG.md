@@ -37,5 +37,5 @@ Beyond the structured approach of the holo backend, YANG also plays a crucial ro
 
 While there’s much more to explore about YANG—such as submodules, augmentations, and more—for now, it’s important to grasp how vital YANG is to the holo ecosystem, and indeed, to networking as a whole.
 
-Next, let's setup our holo's dependencies and input our first YANG model.
+[Next](https://github.com/holo-routing/holo/wiki/Holo-Guide-%E2%80%90-Setting-up-dependencies), let's setup our holo's dependencies and input our first YANG model.
 
