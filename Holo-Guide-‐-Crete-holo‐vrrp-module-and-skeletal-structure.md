@@ -110,5 +110,51 @@ pub mod yang;
 ```
 
 On the `northbound/mod.rs`, there is more content that we will be adding. But that bridge hasn't been reached yet. 
+Regardless, let's give a brief overview of some of the more important files in the directory:
+
+### packet.rs 
+
+This describes the structure of the various packets required by said protocol (in this case vrrp). They are held in structs that have the fields of the packet properly defined. 
+
+### network.rs
+
+Holds functions that: 
+- create the sockets for communication. 
+- has read loops waiting for incoming information. 
+- has write loops that are constantly ready to send data out. 
+
+### interface.rs 
+
+Since vrrp is an interface based protocol, this is the core of this library. It describes an interface, the metadata and all the vrrp instances that will be running under it. 
+
+### instance.rs 
+
+contains a vrrp instance (there can be multiple vrrp instances under one interface). Each of these instances is what creates an independent virtual router. 
+
+### tasks.rs
+
+Communication in holo is through channels ([more details here](https://tokio.rs/tokio/tutorial/channels)). There are channels that are used throughout the `holo` routing suite and there are those that are specific to a protocol. This file defines channels specific to `holo-vrrp` and also contains some handlers for some channel creation functionality. 
+
+### events.rs
+
+A general file handling various activities happening in the protocol. 
+
+### southbound.rs
+
+This is our window through which we can make system calls. It links us with Ibus which in turn links us to netlink (from `holo-interface`). This will be how we maintain communication with the kernel. 
+
+### northbound/configuration.rs
+
+These contains callbacks and supporting statements for configurations that the user has set. configurations include such items as advertisement interval, whether preemption has been allowed etc. 
+
+### northbound/state.rs
+
+Handles the current state of various vrrp aspects (such as last advertisement etc). 
+
+### northbound/yang.rs
+
+Maps various structs we have in the `holo-vrrp` to their respective yang elements. 
+
+Above are mostly one liners describing what we will be dealing with but we will definitely dive deeper into them and get more clarity in terms of how they work and function as we move along. 
 
 Next, we want to get started with creating our packets in `packet.rs`. 
