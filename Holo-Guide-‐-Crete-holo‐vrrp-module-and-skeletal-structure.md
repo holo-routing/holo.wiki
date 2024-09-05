@@ -8,15 +8,15 @@ The module that will be managing the project will be called `holo-vrrp`. Let's c
 cargo +nightly new holo-vrrp --lib
 ```
 
-Remember, we are running this command from the project's root directory. 
+Make sure you’re running this from the project’s root directory!
 
-# Add necessary dependents
+# Adding Dependents
 
-Next we need to add the necessary dependencies. 
+Now that we’ve set up the module, it's time to add the tools we'll need. Dependencies are like the trusty sidekicks of our project—they help us do the heavy lifting.
 
-_**NOTE:**_ When dealing with Cargo dependencies, we don't install our dependency directly on `holo-vrrp`. We go to the root module, install the required dependency and then call it from the workspace inside `holo-vrrp`. If you see any cargo dependencies added in the form of `[dependency-name].workspace = true`, that is why.
+_**NOTE:**_  In the `holo` project, we manage dependencies a bit differently. Instead of installing them directly in `holo-vrrp`, we add them to the root module and then call them from the workspace. If you notice dependencies added with `[dependency-name].workspace = true`, that’s why.
 
-Let's add the necessary dependencies: 
+Here are the key dependencies we’ll need for `holo-vrrp`:
 
 ```toml
 [dependencies]
@@ -48,15 +48,13 @@ holo-utils = { path = "../holo-utils" }
 holo-yang = { path = "../holo-yang" }
 ```
 
-From `[dependencies]` all the way to `nix.workspace`, these are external dependencies that are mostly fetched from the cargo repository online. 
-
-The local dependencies (`holo-northbound`, `holo-protocol`, `holo-utils` and `holo-yang`) have items that we will be using during the course of our development. We have already seen how we add the Yang files to `holo-yang` and later on we will see how we utilize it. We will also see the necessity of the rest of the files as we go on. 
+Most of these are external dependencies fetched from the Cargo repository, but you'll notice a few local dependencies (`holo-northbound`, `holo-protocol`, `holo-utils`, and `holo-yang`). These are essential building blocks within our larger `holo` suite. We’ll be using them to handle YANG files, protocols, and utilities specific to our project.
 
 # Creating the skeletal structure. 
 
-With the dependencies created, we will now need to setup how our project structure will look like. 
+With dependencies in place, let’s sketch out the bones of our project. We’re about to create some core files that will form the foundation of our `holo-vrrp` module.
 
-You will need to create various files, your project structure should look like this:
+Here's how the structure will look:
 
 ```tree
 ├── Cargo.toml
@@ -83,7 +81,8 @@ You will need to create various files, your project structure should look like t
 
 ```
 
-Each of the files is obviously at this point empty. Hopefully you went through Rust and cargo basics and understand what the `lib.rs` file is used for. Let us populate it with the necessary modules present in our library:
+Looks neat, right? At this stage, the files are still empty. But don't worry—we'll breathe life into them soon enough. For now, let’s just populate our `lib.rs` with the necessary module declarations:
+
 
 ```rust
 // lib.rs
@@ -99,7 +98,7 @@ pub mod southbound;
 pub mod tasks;
 ```
 
-We will also populate our `northbound/mod.rs` file with:
+And while we’re at it, let’s do the same for `northbound/mod.rs`:
 
 ```rust
 // northbound/mod.rs
@@ -109,52 +108,43 @@ pub mod state;
 pub mod yang;
 ```
 
-On the `northbound/mod.rs`, there is more content that we will be adding. But that bridge hasn't been reached yet. 
-Regardless, let's give a brief overview of some of the more important files in the directory:
+We’ll be adding more content to `northbound/mod.rs` as we progress, but for now, let’s take a quick tour of the most important files in this directory.
 
-### packet.rs 
+## Key Files overview
+To give you a sense of direction, here's what some of these files will be responsible for:
 
-This describes the structure of the various packets required by said protocol (in this case vrrp). They are held in structs that have the fields of the packet properly defined. 
+- **`packet.rs`**:
+This file describes the structure of VRRP packets. Each packet is represented by a struct, defining its fields as per the protocol's specification.
 
-### network.rs
+- **`network.rs`**:
+This is where the magic of communication happens! It handles socket creation, the read loops for incoming packets, and the write loops to send data out.
 
-Holds functions that: 
-- create the sockets for communication. 
-- has read loops waiting for incoming information. 
-- has write loops that are constantly ready to send data out. 
+- **`interface.rs`**:
+Since VRRP is an interface-based protocol, this is a core component of our library. It describes network interfaces, their metadata, and all VRRP instances running on them.
 
-### interface.rs 
+- **`instance.rs`**:
+Each VRRP instance represents a virtual router. This file defines those instances, and yes—you can have multiple instances running under one interface.
 
-Since vrrp is an interface based protocol, this is the core of this library. It describes an interface, the metadata and all the vrrp instances that will be running under it. 
+- **`task.rs`**:
+Communication within `holo` is powered by channels ([learn more about channels here](https://tokio.rs/tokio/tutorial/channels)). This file defines `holo-vrrp` specific channels and handles various channel creation tasks.
 
-### instance.rs 
+- **`events.rs`**:
+This file tracks the various events happening within the protocol. Whether it's an instance changing state or a packet being processed, `events.rs` keeps it all in check.
 
-contains a vrrp instance (there can be multiple vrrp instances under one interface). Each of these instances is what creates an independent virtual router. 
+- **`southbound.rs`**:
+Here’s our bridge to the kernel! This file makes system calls and interacts with `Ibus`, allowing communication with Netlink (via `holo-interface`). This is how we talk to the kernel.
 
-### tasks.rs
+- **`northbound/configuration.rs`**:
+Contains callback functions for user-set configurations—things like advertisement intervals or preemption settings. If the user changes a setting, it gets processed here.
 
-Communication in holo is through channels ([more details here](https://tokio.rs/tokio/tutorial/channels)). There are channels that are used throughout the `holo` routing suite and there are those that are specific to a protocol. This file defines channels specific to `holo-vrrp` and also contains some handlers for some channel creation functionality. 
+- **`northbound/state.rs`**:
+This file manages the current state of VRRP instances, such as tracking the last advertisement received from a peer.
 
-### events.rs
+- **`northbound/yang.rs`**: 
+Maps our Rust structs to YANG elements. If you’re familiar with `holo`, you know YANG is a crucial part of configuration management. This file ensures that VRRP integrates smoothly with the rest of our YANG-based system.
 
-A general file handling various activities happening in the protocol. 
 
-### southbound.rs
+***
+And that’s our skeleton! We’ve got the groundwork laid out. We’ll be diving deeper into each file as we progress, but for now, it’s time to start fleshing out the details. Up next, let’s dive into packet.rs and start defining those VRRP packets.
 
-This is our window through which we can make system calls. It links us with Ibus which in turn links us to netlink (from `holo-interface`). This will be how we maintain communication with the kernel. 
-
-### northbound/configuration.rs
-
-These contains callbacks and supporting statements for configurations that the user has set. configurations include such items as advertisement interval, whether preemption has been allowed etc. 
-
-### northbound/state.rs
-
-Handles the current state of various vrrp aspects (such as last advertisement etc). 
-
-### northbound/yang.rs
-
-Maps various structs we have in the `holo-vrrp` to their respective yang elements. 
-
-Above are mostly one liners describing what we will be dealing with but we will definitely dive deeper into them and get more clarity in terms of how they work and function as we move along. 
-
-Next, we want to get started with creating our packets in `packet.rs`. 
+That’s a wrap for setting up our VRRP module. You’ve just laid the foundation for what will become a key piece of the holo routing suite. Keep your eye on the files mentioned above-things are about to get very interesting as we move ahead. 
