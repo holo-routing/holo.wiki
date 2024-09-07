@@ -58,8 +58,16 @@ These instances what will be used to run the State Machine. They contain key ite
 
 The `Instance` struct also holds timers. It might be beneficial to understand how those work in the long run. 
 
+*** 
 
+#### <u>southbound.rs</u>
 
+This is the link to the southbound of the system. The southbound is mostly the netlink calls that will be made. 
+
+Netlink is contained in `holo-routing/netlink.rs` and `holo-interface/netlink.rs`. They are connected to this southbound file via an `ibus`. 
+The `ibus` is a connection point between netlink and the rest of the system. Netlink calls may be complicated and hard to navigate thus the addition of this layer that will talk to the protocols. 
+
+We will be receiving messages from the kernel when certain events happen (e.g changes in interface status) from this file.
  
 
 
