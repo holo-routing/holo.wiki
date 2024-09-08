@@ -19,5 +19,5 @@
    - [[Holo Guide ‐ VRRP overview]]
    - [[Holo Guide ‐ Importance of YANG]]
    - [[Holo Guide ‐ Setting up dependencies]]
-   - [[Holo Guide ‐ Crete holo‐vrrp module and skeletal structure]]
+   - [[Holo Guide ‐ Create holo‐vrrp module and skeletal structure]]
    - [[Holo Guide ‐ Key files]]
