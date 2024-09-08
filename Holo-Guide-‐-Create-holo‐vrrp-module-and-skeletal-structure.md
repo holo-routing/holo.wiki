@@ -110,40 +110,6 @@ pub mod yang;
 
 We’ll be adding more content to `northbound/mod.rs` as we progress, but for now, let’s take a quick tour of the most important files in this directory.
 
-## Key Files overview
-To give you a sense of direction, here's what some of these files will be responsible for:
-
-- **`packet.rs`**:
-This file describes the structure of VRRP packets. Each packet is represented by a struct, defining its fields as per the protocol's specification.
-
-- **`network.rs`**:
-This is where the magic of communication happens! It handles socket creation, the read loops for incoming packets, and the write loops to send data out.
-
-- **`interface.rs`**:
-Since VRRP is an interface-based protocol, this is a core component of our library. It describes network interfaces, their metadata, and all VRRP instances running on them.
-
-- **`instance.rs`**:
-Each VRRP instance represents a virtual router. This file defines those instances, and yes—you can have multiple instances running under one interface.
-
-- **`task.rs`**:
-Communication within `holo` is powered by channels ([learn more about channels here](https://tokio.rs/tokio/tutorial/channels)). This file defines `holo-vrrp` specific channels and handles various channel creation tasks.
-
-- **`events.rs`**:
-This file tracks the various events happening within the protocol. Whether it's an instance changing state or a packet being processed, `events.rs` keeps it all in check.
-
-- **`southbound.rs`**:
-Here’s our bridge to the kernel! This file makes system calls and interacts with `Ibus`, allowing communication with Netlink (via `holo-interface`). This is how we talk to the kernel.
-
-- **`northbound/configuration.rs`**:
-Contains callback functions for user-set configurations—things like advertisement intervals or preemption settings. If the user changes a setting, it gets processed here.
-
-- **`northbound/state.rs`**:
-This file manages the current state of VRRP instances, such as tracking the last advertisement received from a peer.
-
-- **`northbound/yang.rs`**: 
-Maps our Rust structs to YANG elements. If you’re familiar with `holo`, you know YANG is a crucial part of configuration management. This file ensures that VRRP integrates smoothly with the rest of our YANG-based system.
-
-
 ***
 And that’s our skeleton! We’ve got the groundwork laid out. We’ll be diving deeper into each file as we progress, but for now, it’s time to start fleshing out the details. Up next, let’s dive into packet.rs and start defining those VRRP packets.
 
