@@ -111,6 +111,39 @@ pub mod yang;
 We’ll be adding more content to `northbound/mod.rs` as we progress, but for now, let’s take a quick tour of the most important files in this directory.
 
 ***
+
+### verification and commiting
+
+With our skeleton complete, let us first verify that our project hasn't been broken yet. We do this by running the following command from the project's root directory:
+
+```sh
+cargo +nightly build 
+```
+
+It should build successfully without any errors. 
+
+Then we commit our changes, because this is a first step of many, and we would like to document each and every step. So run:
+
+```sh
+git add .
+git commit 
+```
+
+When it asks you for a commit message, write the following:
+
+```
+vrrp: initialize the vrrp module.
+
+Created a skeletal file structure
+for the vrrp module on the holo
+routing suite.
+    
+Signed-off-by: My Name <myname@adomain.com>
+```
+
+Replace `My Name <myname@adomain.com>` with your specific names. On a sidenote, the commit format above is what we generally use at `holo`. Might be important to note for those of you aiming to contribute to the project in future. 
+
+***
 And that’s our skeleton! We’ve got the groundwork laid out. We’ll be diving deeper into each file as we progress, but for now, it’s time to start fleshing out the details. [Up next](https://github.com/holo-routing/holo/wiki/Holo-Guide-%E2%80%90-Key-files), let’s dive into the file structure of our files. 
 
 That’s a wrap for setting up our VRRP module. You’ve just laid the foundation for what will become a key piece of the holo routing suite. Keep your eye on the files mentioned above-things are about to get very interesting as we move ahead. 
