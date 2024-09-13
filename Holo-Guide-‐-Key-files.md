@@ -73,4 +73,6 @@ We will be receiving messages from the kernel when certain events happen (e.g ch
 
 _Recap: we have been looking at the various files that will exist in all networking protocols inside holo. It would be advisable if you could take a rough look at the files in any protocol of your chosing in holo. Not necessarily understand everything, but grasp the general feel and structure of it._
 
-We will be having description of the files in the northbound directory added later on. In the meantime, let's move to defining some errors on error.rs. 
+We will be having description of the files in the northbound directory added later on. 
+
+In the meantime, let's move to [defining and structuring our errors on error.rs](https://github.com/holo-routing/holo/wiki/Holo-Guide-%E2%80%90-%5Berror.rs%5D-how-to-structure-our-errors.). 
