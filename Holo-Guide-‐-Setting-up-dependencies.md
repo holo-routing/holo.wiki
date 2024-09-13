@@ -182,6 +182,7 @@ Currently our main concern is to get the VRRP yang model added to the list of ya
 Locate the `YANG_EMBEDDED_MODULES` definition and include the VRRP model:
 
 ```rust
+// [project-root]/holo-yang/src/lib.rs
 pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
     hashmap! {
         ...
@@ -198,6 +199,7 @@ Inside the "..." is the list of yang modules and their content. We are going to 
 Similarly, update the `YANG_IMPLEMENTED_MODULES` list:
 
 ```rust
+// [project-root]/holo-yang/src/lib.rs
 pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
     Lazy::new(|| {
         vec![
@@ -206,6 +208,8 @@ pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
         ]
     });
 ```
+
+## Checkpoint. 
 
 # Next Steps
 
