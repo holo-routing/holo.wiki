@@ -1,6 +1,6 @@
 `error.rs` is a file that does not depend on any other file inside the `holo-vrrp` and thus is the most independent file on the module. It just describes the errors we will be using through the module, how they are structured and how we will be tracing them. 
 
-## <u> General error handline in Rust</u>
+## <u> General error handling in Rust</u>
 
 In Rust, errors are handled using the `Result` and `Option` types. The `Result<T, E>` type is used for operations that can succeed(`Ok(T)`) or fail (`Err(E)`), while Option<T> is for values that might exist(`Some(T)`) or not exist(`None`). Rust encourages handling errors explicitly, avoiding exceptions. By implementing the std::error::Error trait, custom error types can be created and propagated throughout the program, ensuring robust error management.
 
