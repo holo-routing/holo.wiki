@@ -211,6 +211,32 @@ pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
 
 ## Checkpoint. 
 
+Let us build the project to make sure everything is running fine:
+
+```bash
+cargo +nightly build
+```
+
+If it doesn't throw any errors, we commit our progress to git:
+
+```bash
+git add .
+git commit
+```
+
+In the commit message: 
+
+```
+yang: add vrrp yang module. 
+
+checkpoint 1
+Add the vrrp yang module inside the `[project-root]/holo-yang/modules`
+modify the holo-yang lib.rs
+
+Signed-off-by: My Name <myname@adomain.com>
+```
+We have our first checkpoint. Way to go partner !!!
+
 # Next Steps
 
 With VRRP YANG model added, next we are creating the `holo-vrrp` module and start looking into how we structure it. 
