@@ -1,4 +1,8 @@
-We will be moving progressively with this tutorial. `error.rs` is a file that does not depend on any other file inside the `holo-vrrp` and thus is the most independent file on here. It just describes the errors we will be using through the module, how they are structured and how we will be tracing them. 
+`error.rs` is a file that does not depend on any other file inside the `holo-vrrp` and thus is the most independent file on the module. It just describes the errors we will be using through the module, how they are structured and how we will be tracing them. 
+
+## <u> General error handline in Rust</u>
+
+In Rust, errors are handled using the `Result` and `Option` types. The `Result<T, E>` type is used for operations that can succeed(`Ok(T)`) or fail (`Err(E)`), while Option<T> is for values that might exist(`Some(T)`) or not exist(`None`). Rust encourages handling errors explicitly, avoiding exceptions. By implementing the std::error::Error trait, custom error types can be created and propagated throughout the program, ensuring robust error management.
 
 Errors are key, and as your module gets bigger you may introduce new custom errors or remove some unused error types depending on what exactly you will be needing. 
 
@@ -6,11 +10,11 @@ For VRRP, we will define the key errors based on what we have defined in our VRR
 
 ## <u>interpreting the errors in our yang model into our `error.rs` file.</u>
 
-There are various errors that we try to maintain across our various modules. These include the `IoError` and the `InterfaceError`. These represent errors that are found globally irrespective of the module and what layer we are operating on.  
+There are various errors that we aim to maintain across our different modules. Notably, these include `IoError` and `InterfaceError`, which are global errors that exist independently of the specific module or layer in which we are operating.
 
-After these are described, there are errors that are defined in our VRRP yang model, that are custom made for VRRP. [Here is a yang description of an error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L213) from line 213 to line 242, where the `vrrp global` errors are defined. 
+After these are general errors are described, we shift our focus to our protocol specific errors, which in this case are vrrp specific errors. These are defined within our VRRP YANG model. [Here is a yang description of an error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L213) from line 213 to line 242, where the `vrrp global` errors are defined. 
 
-We have: [checksum-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L218), [ip-ttl-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L224), [version-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L230) and [vrid-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L236); all defined under [vrrp-error-global](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L213). I would urge you to briefly go through the links above to better understand what we are talking about.   
+Among these errors we define the following [checksum-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L218), [ip-ttl-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L224), [version-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L230) and [vrid-error](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L236); all defined under [vrrp-error-global](https://github.com/holo-routing/holo/blob/754a2a35e8803b5aa5fbe3f94223abfe40d90a50/holo-yang/modules/ietf/ietf-vrrp%402018-03-13.yang#L213). These errors help ensure consistency with the VRRP standard, as defined in our YANG model.
 
 Let us see how we describe this `vrrp-error-global` and its child errors inside our `error.rs`. 
 
@@ -49,11 +53,11 @@ impl std::fmt::Display for GlobalError {
 }
 ```
 
-This is a descent start for defining what our errors will look like. We have the Global Errors in a single struct, we can debug and display them. 
+This is a solid start for defining how we structure our errors. The `GlobalError` enum encapsulates the VRRP-specific errors, and by implementing both Debug and `Display`, we ensure that these errors can be displayed effectively.
 
-As previously mentioned however, we have both vrrp specific errors and we have general errors that are not vrrp specific. `GlobalError`, despite the name is a VRRP specific error. 
+However, it is important to note that, despite its name, `GlobalError` refers to global errors within the VRRP module and not the whole of `holo` module. We also have general errors, which apply across multiple modules. For instance, the `IoError` enum represents errors that are not specific to VRRP but apply to various networking operations.
 
-What are the general errors that exist across a various modules ? `IoError` is a good example. Let us look at how that is defined:
+Here is how the `IoError` is defined:
 
 ```rust
 // error.rs
@@ -102,10 +106,10 @@ impl std::fmt::Display for IoError {
 ```
 
 ## <u>Putting the errors under one roof</u>
+So far, things are looking good—we’ve defined one group of VRRP-specific errors (`GlobalError`) and another for general errors (`IoError`). Both of these error groups have implemented the `std::fmt::Display` trait, allowing us to print out the errors as needed.
 
-Looking good...we have one vrrp specific error group defined(`GlobalError`) and one general error group defined (`IoError`). They have both implemented the `std::fmt::Display` trait meaning we will be able to print the errors out on the screen when need be. 
+Next, we need to unify these under a single struct, which we’ll call `Error`. This struct will encapsulate both the general errors and the VRRP-specific errors, providing a cohesive way to handle all errors across the module. Here's how the `Error` struct looks like so far:
 
-Now what we need to do is keep both of these under the same struct. We will call this struct `Error`. It will hold both the general errors and vrrp specific errors. Here is how the `Error` struct will look like:
 
 ```rust
 // error.rs
@@ -136,7 +140,9 @@ pub enum GlobalError {
 }
 ```
 
-So now, whenever an error occurs, we will be calling ```Error::GlobalError(/*Global Error instance*/)``` or something similar. You may come up with your custom errors that are not specified in your protocol's YANG model if need be, hopefully you know what you are doing when undertaking this action. 
+With this setup, whenever an error occurs, we will call something like `Error::GlobalError(/*GlobalError instance*/)`, depending on the type of error encountered. This ensures that both general and protocol-specific errors are handled in a unified manner.
+
+Additionally, while we’ve focused on VRRP-specific errors based on the YANG model, you can extend this approach by adding custom errors that are not defined in the YANG model. However, it’s important to proceed with caution when doing so, ensuring that these custom errors are well-defined and fit logically within your protocol's overall structure.
 
 ## <u>Logging error like we mean it</u>
 
