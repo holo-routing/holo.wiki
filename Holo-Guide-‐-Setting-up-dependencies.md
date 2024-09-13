@@ -36,6 +36,7 @@ Clone the repository and switch to the `guide` branch:
 
 ```bash
 git clone https://github.com/holo-routing/holo
+cd holo
 git checkout tags/v0.5.0
 # this moves you to a new branch called guide. 
 # call the branch whatever you want. 
