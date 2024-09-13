@@ -254,7 +254,7 @@ The error definitions have had `Display` trait implemented
 allowing for them to be printed out and `log()` method has 
 been implemented in the main `Error` enum allowing for 
 logging when the service is already running. Both will be 
-used for groubleshooting. 
+used for troubleshooting. 
 
 Signed-off-by: My Name <myname@adomain.com>
 ```
@@ -267,12 +267,12 @@ Save that commit, and now we have properly defined errors which we can use in fu
 ```
 [protocol/issue]: [brief-description]
 
-[detailed descriptoin]
+[detailed description]
 
 Signed-off-by: [Full Name] <[email]>
 ```
 
-This is the general way we structure the commit messages inside holo, and we would urge for you to structure the same way, for uniformity purposes. 
+This is the general way we structure the commit messages inside `holo`, and we would urge for you to structure the same way, for uniformity purposes. 
 
 
 With our errors defined, let us look at our `packet.rs` next. 
