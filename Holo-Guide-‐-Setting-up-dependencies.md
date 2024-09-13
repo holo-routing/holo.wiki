@@ -149,7 +149,7 @@ pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
         EmbeddedModuleKey::new("holo-vrrp", None, None, None) =>
             include_str!("../modules/augmentations/holo-vrrp.yang"),
         EmbeddedModuleKey::new("ietf-vrrp-holo-deviations", None, None, None) =>
-            include_str!("./modules/deviations/ietf-vrrp-holo-deviations.yang"),
+            include_str!("../modules/deviations/ietf-vrrp-holo-deviations.yang"),
     }
 });
 ```
