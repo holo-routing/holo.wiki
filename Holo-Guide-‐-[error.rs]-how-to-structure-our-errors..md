@@ -205,15 +205,15 @@ Above, we have defined a `log()` method inside IoError, while we have had `Globa
 
 ## <u>Where are we so far ?</u>
 
-So, what have we been doing so far as long as error handling is concerned?
+So, what have we achieved in terms of error handling so far?
 
-First, we had a clear distinction between two types of errors; those that we can generally find in nearly all modules and those that are specific to the protocol. 
+* **First**, we made a clear distinction between two error types: general errors found across multiple modules and protocol-specific errors.
 
-Second, we went into our VRRP YANG module and found a group of erorrs classified under `vrrp-global-error`. This is a VRRP specific error group. We created an enum for them and had the `Display` trait implemented for the struct. We also defined `IoError` enum, which is a general error group that cuts across various protocol implementations in `holo`. We had the specific errors defined for it and implemented a `Display` for it which allows us to properly print the error when building and troubleshooting. 
+* **Second**, we explored our VRRP YANG module and found the `vrrp-global-error` group, which represents VRRP-specific errors. We created an enum for them (`GlobalError`), implemented the `Display` trait to allow proper error printing, and defined another enum (`IoError`) for general errors that span across protocol implementations in `holo`. Both enums were structured to print errors effectively for troubleshooting.
 
-Third, we had both these general and protocol specific errors put under a single `Error` enum. Granted these two groups (`IoError` and `GlobalError`) are not the only error groups we will have inside our `Error` enum, they are a good starting point with seeing how errors are defined as we move along.  
+* **Third**, we unified these two error groups under a single `Error` enum. Although `IoError` and `GlobalError` are just a starting point, they serve as a blueprint for how to define and handle errors in future modules.
 
-Finally, we have implemented a `log` method which logs everything we are doing. In `holo` we carry out logging by default to a file `/var/log/holod.log`. This log method allows us to log both `GlobalError` and `IoError`. 
+* **Finally**,  we implemented a `log` method to log both `GlobalError` and `IoError` using the `tracing` crate. In `holo`, all logs are saved to `/var/log/holod.log`, ensuring that errors are tracked and logged in a structured and consistent manner.
 
 ### <u>What next?</u>
 
