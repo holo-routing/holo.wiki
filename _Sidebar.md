@@ -21,3 +21,4 @@
    - [[Holo Guide ‐ Setting up dependencies]]
    - [[Holo Guide ‐ Create holo‐vrrp module and skeletal structure]]
    - [[Holo Guide ‐ Key files]]
+   - [[Holo Guide ‐ [error.rs] how to structure our errors.]]
