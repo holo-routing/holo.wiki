@@ -146,11 +146,11 @@ Additionally, while we’ve focused on VRRP-specific errors based on the YANG mo
 
 ## <u>Logging error like we mean it</u>
 
-We have a good chunk already said and done but one main reason why we have errors in the first place, is for them to be able to be logged and as an engineer you can come along and troubleshoot what went wrong based on these logs. 
+We've defined our error structures, but one of the main reasons for having errors in the first place is to log them. As engineers, we rely on these logs to troubleshoot and trace what went wrong during execution.
 
-For logging, we will have a method named `log(&self)` in the `Error` implementation that will allow us to do this. We use the `tracing` module for this . `tracing` allows us to both do logging and tracing, you may read [here](https://coralogix.com/blog/tracing-vs-logging-what-to-know/) for more details on the difference between the two. 
+For logging, we will define a method named `log(&self)` in the `Error` implementation. This method will enable structured logging using the `tracing` crate. If you're unfamiliar with the difference between logging and tracing, [this article](https://coralogix.com/blog/tracing-vs-logging-what-to-know/) explains it in detail.
 
-Let us define our `log(&self)` method inside our `Error`:
+Here’s how we define the log(&self) method inside our Error struct:
 
 ```rust
 //error.rs
@@ -200,6 +200,8 @@ impl IoError {
     }
 }
 ```  
+
+Above, we have defined a `log()` method inside IoError, while we have had `GlobalError` manually define it's various types and their logging inside the `impl Error`'s `log(&self)` method. You can choose either one of these, or a mixture of these to describe your logs
 
 ## <u>Where are we so far ?</u>
 
