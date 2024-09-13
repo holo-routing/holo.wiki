@@ -241,7 +241,15 @@ This is the link to the whole [error.rs file](https://raw.githubusercontent.com/
 
 The file describes a lot more details that what we have covered in this guide so far. Although the file is lengthy, if you did go through this guide and understood the basics of how we build our errors, you should be comfortable to go through the file without much trouble.  Copy and paste the whole file into your `error.rs` and take your time to go through it. It is a lengthy file, but not too complicated; taking your time to go through it will definitely be helpful to you in the long run. 
 
-Finally, let us create a commit showing what we have done so far:
+### Checkpoint. 
+
+Let us test to make sure everything is running successfully. From our project's root directory, let us run:
+
+```bash
+cargo +nightly build
+```
+
+If this runs successfully, then everything so far is fine, and we haven't broken anything. We can create a commit showing what we have done so far:
 
 ```bash
 git add .
