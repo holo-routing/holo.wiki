@@ -106,68 +106,25 @@ Run the following command to download the VRRP YANG model:
 cd ietf
 wget https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC/ietf-vrrp%402018-03-13.yang
 ```
+
 Alternatively, you can [download the file here](https://raw.githubusercontent.com/YangModels/yang/main/standard/ietf/RFC/ietf-vrrp%402018-03-13.yang) and move it to `[project-root]/holo-yang/modules/ietf`
 
-### 3. Verify the file:
+Using the same method we can add the augmentation and the deviation files to their respective directories using the following commands
 
-Check that the file is in the correct directory by listing the contents.
-An `ls` should show you the following files:
+```sh
+cd ../deviations
+wget https://raw.githubusercontent.com/holo-routing/holo/vrrp/holo-yang/modules/deviations/ietf-vrrp-holo-deviations.yang
 
+cd ../augmentations
+wget https://raw.githubusercontent.com/holo-routing/holo/vrrp/holo-yang/modules/augmentations/holo-vrrp.yang
 ```
-├── iana-bfd-types@2021-10-21.yang
-├── iana-bgp-community-types@2023-07-05.yang
-├── iana-bgp-notification@2023-07-05.yang
-├── iana-bgp-rib-types@2023-07-05.yang
-├── iana-bgp-types@2023-07-05.yang
-├── iana-if-type@2017-01-19.yang
-├── iana-routing-types@2018-10-29.yang
-├── ietf-bfd@2022-09-22.yang
-├── ietf-bfd-ip-mh@2022-09-22.yang
-├── ietf-bfd-ip-sh@2022-09-22.yang
-├── ietf-bfd-types@2022-09-22.yang
-├── ietf-bgp@2023-07-05.yang
-├── ietf-bgp-capabilities@2023-07-05.yang
-├── ietf-bgp-common@2023-07-05.yang
-├── ietf-bgp-common-multiprotocol@2023-07-05.yang
-├── ietf-bgp-common-structure@2023-07-05.yang
-├── ietf-bgp-neighbor@2023-07-05.yang
-├── ietf-bgp-policy@2023-07-05.yang
-├── ietf-bgp-rib@2023-07-05.yang
-├── ietf-bgp-rib-attributes@2023-07-05.yang
-├── ietf-bgp-rib-tables@2023-07-05.yang
-├── ietf-if-extensions@2023-01-26.yang
-├── ietf-if-vlan-encapsulation@2023-01-26.yang
-├── ietf-inet-types@2013-07-15.yang
-├── ietf-interfaces@2018-02-20.yang
-├── ietf-ip@2018-02-22.yang
-├── ietf-ipv4-unicast-routing@2018-03-13.yang
-├── ietf-ipv6-router-advertisements@2018-03-13.yang
-├── ietf-ipv6-unicast-routing@2018-03-13.yang
-├── ietf-isis@2022-10-19.yang
-├── ietf-key-chain@2017-06-15.yang
-├── ietf-mpls@2020-12-18.yang
-├── ietf-mpls-ldp@2022-03-14.yang
-├── ietf-mpls-ldp-extended@2022-03-14.yang
-├── ietf-netconf-acm@2018-02-14.yang
-├── ietf-ospf@2022-10-19.yang
-├── ietf-ospf-sr-mpls@2024-01-18.yang
-├── ietf-ospfv3-extended-lsa@2024-06-07.yang
-├── ietf-rip@2020-02-20.yang
-├── ietf-routing@2018-03-13.yang
-├── ietf-routing-policy@2021-10-11.yang
-├── ietf-routing-types@2017-12-04.yang
-├── ietf-segment-routing@2021-05-26.yang
-├── ietf-segment-routing-common@2021-05-26.yang
-├── ietf-segment-routing-mpls@2021-05-26.yang
-├── ietf-tcp@2022-09-11.yang
-├── ietf-tcp-common@2023-04-17.yang
-├── ietf-vrrp@2018-03-13.yang
-└── ietf-yang-types@2013-07-15.yang
-```
+We can also get the augmentation file [here](https://raw.githubusercontent.com/holo-routing/holo/vrrp/holo-yang/modules/augmentations/holo-vrrp.yang) and deviation file [here](https://raw.githubusercontent.com/holo-routing/holo/vrrp/holo-yang/modules/deviations/ietf-vrrp-holo-deviations.yang) for those who prefer a manual download. 
 
-Can you look at all those yang models, well we have more we will still be working on in future.
+Although we won't delve too deep into what augmentations and deviations, let us touch touch briefly on what they are. 
 
-Next step, make sure this file is called properly from our Rust program (now the fun begins).
+- `deviations` are used when we see an item on the main YANG file we want to change. e.g default values, name of an item etc. 
+- `augmentations` are used when we want to append items to what already exists in the YANG model we have. They may be used e.g by vendors to add custom items to the YANG model. 
+
 
 ## Update Rust code
 
@@ -188,6 +145,10 @@ pub static YANG_EMBEDDED_MODULES: Lazy<EmbeddedModules> = Lazy::new(|| {
         ...
         EmbeddedModuleKey::new("ietf-vrrp", Some("2018-03-13"), None, None) =>
             include_str!("../modules/ietf/ietf-vrrp@2018-03-13.yang"),
+        EmbeddedModuleKey::new("holo-vrrp", None, None, None) =>
+            include_str!("../modules/augmentations/holo-vrrp.yang"),
+        EmbeddedModuleKey::new("ietf-vrrp-holo-deviations", None, None, None) =>
+            include_str!("./modules/deviations/ietf-vrrp-holo-deviations.yang"),
     }
 });
 ```
@@ -204,8 +165,23 @@ pub static YANG_IMPLEMENTED_MODULES: Lazy<Vec<&'static str>> =
     Lazy::new(|| {
         vec![
             ...
-            "ietf-vrrp"
+            "ietf-vrrp",
+            "holo-vrrp",
         ]
+    });
+```
+
+Finally, we add a validator to the YANG_FEATURES:
+
+```rust
+pub static YANG_FEATURES: Lazy<HashMap<&'static str, Vec<&'static str>> = 
+    Lazy::new(|| {
+        hashmap! {
+            ...
+            "ietf-vrrp" => vec![
+                "validate-interval-errors"
+            ],
+        }
     });
 ```
 
@@ -217,7 +193,8 @@ Let us build the project to make sure everything is running fine:
 cargo +nightly build
 ```
 
-If it doesn't throw any errors, we commit our progress to git:
+If it doesn't throw any errors, this means everything is running okay so far. 
+We then commit our progress to git:
 
 ```bash
 git add .
@@ -231,8 +208,10 @@ yang: add vrrp yang module.
 
 checkpoint 1
 Add the vrrp yang module inside the `[project-root]/holo-yang/modules`
-modify the holo-yang lib.rs
+Also added the deviation to the `[project-root]/holo-yang/deviations` 
+and the augmentations to the `[project-root]/holo-yang/augmentations`
 
+modify the holo-yang lib.rs to accomodate the above changes
 Signed-off-by: My Name <myname@adomain.com>
 ```
 We have our first checkpoint. Way to go partner !!!
