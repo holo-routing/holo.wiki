@@ -188,6 +188,10 @@ pub static YANG_FEATURES: Lazy<HashMap<&'static str, Vec<&'static str>> =
 
 ## Checkpoint. 
 
+In this section we have looked at what YANG is, introduced the VRRP YANG files(ietf module, augmentations and deviations) to the project.
+
+The files have been called via `[project-root]/holo-yang/src/lib.rs` and during the building of the project, are called from `[project-root]/holo-northbound/build.rs`. We don't need to understand the intricacies of the build.rs file, and in extension the `holo-northbound` module, it is a relatively complicated file. However, keep it in the back of your mind that this is an extremely important module. 
+
 Let us build the project to make sure everything is running fine:
 
 ```bash
