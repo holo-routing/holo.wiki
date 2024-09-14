@@ -9,7 +9,7 @@ Away from the dry jokes, we have dependencies we need to install on our machine 
 Run [this script](https://gist.github.com/Paul-weqe/97fadd62ca785daf319f30839f96e635) to install required dependencies. If Rust is already installed, you can omit lines 8 and 9. To run the whole file: 
 
 ```bash
-curl https://gist.githubusercontent.com/Paul-weqe/97fadd62ca785daf319f30839f96e635/raw/b00aacddb2cb07f4fd826bfd865216d6fd7de995/setup.sh | bash 
+curl https://gist.githubusercontent.com/Paul-weqe/97fadd62ca785daf319f30839f96e635/raw/b00aacddb2cb07f4fd826bfd865216d6fd7de995/setup.sh | sh 
 ```
 
 ## Other OSes
