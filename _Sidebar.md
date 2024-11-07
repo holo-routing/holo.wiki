@@ -14,7 +14,7 @@
    - [[Internal Bus]]
    - [[Shared Configuration Objects]]
 - [[Example Topology]]
-- Holo Practical Guide
+- Paul's Practical Guide
    - [[Holo Guide ‐ Introduction]]
    - [[Holo Guide ‐ VRRP overview]]
    - [[Holo Guide ‐ Importance of YANG]]
