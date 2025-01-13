@@ -3,7 +3,7 @@ During development, it's important to have efficient means for testing Holo's ro
 ## munet
 
 * Link: https://github.com/LabNConsulting/munet
-* Example topologies: [TODO](https://github.com/holo-routing/holo-munet-topologies)
+* Example topologies: https://github.com/holo-routing/holo-munet-topologies
 
 ## netgen
 
