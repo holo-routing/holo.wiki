@@ -20,7 +20,6 @@ You'll need to install:
  - [Rust](https://www.rust-lang.org/tools/install)
  - [Gcc / cc](https://gcc.gnu.org/gcc-14/)
  - [Cmake](https://cmake.org/getting-started/)
- - [libyang](https://github.com/CESNET/libyang): our yang2 / yang3 libraries are built on top of this, therefore it needs to be installed
  - [protoc](https://protobuf.dev/downloads): used for our gRPC connections
 
 We should also remember to install the nightly toolchain in rust:
